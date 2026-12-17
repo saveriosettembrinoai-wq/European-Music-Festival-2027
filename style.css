@@ -19,23 +19,15 @@ body:has(.festival-stage) section{padding-top:22px}
 body:has(.festival-stage) .links a{border-radius:50px;border-color:#b78a50;background:#fff8ed}
 @media(max-width:760px){.festival-stage{grid-template-columns:3fr 2fr}.festival-stage .festival-banner{mask-image:none}.country-rail{padding:14px 4px}.country-rail ul{gap:5px}.country{font-size:10px;letter-spacing:0}.country img{width:36px}.rail-label{display:none}}
 
-/* Continuous artwork canvas, without separate poster panel */
-body:has(.festival-stage){background:#190b0d;color:#f8e7c9}
-body:has(.festival-stage) main{position:relative;isolation:isolate;background:#190b0d url('assets/festival-1.webp') center top/100% auto no-repeat}
-body:has(.festival-stage) main:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 0%,transparent 35%,#190b0d55 52%,#190b0d 88%)}
-body:has(.festival-stage) header{background:#190b0d;border-bottom:1px solid #e6b66b40}
-.festival-stage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;background:none;overflow:visible;gap:0;min-height:0}
+
+/* Sampled artwork edges, fading by opacity rather than changing hue */
+.festival-stage{background:#100604;grid-template-columns:minmax(105px,1fr) minmax(0,6fr) minmax(105px,1fr)}
 .festival-stage:before,.festival-stage:after{display:none}
-.festival-stage .festival-banner{grid-column:1/-1;grid-row:1;width:100%;visibility:hidden;mask-image:none;filter:none}
-.country-rail{grid-row:2;background:none;border:0;padding:12px 8px 20px;gap:12px}
-.country-rail:first-child{grid-column:1}.country-rail:last-child{grid-column:2}
-.country-rail ul{flex-direction:row;justify-content:space-evenly;align-items:start;gap:12px}
-.country-rail .rail-label{display:none}
-.country img{border-radius:3px;box-shadow:0 2px 12px #0008;max-width:65px}
-.country{color:#f8e7c9}
-.home-date{background:none;color:#f8e7c9;padding:18px 12px 24px}
-body:has(.festival-stage) section{padding:26px 24px 48px;color:#f8e7c9}
-body:has(.festival-stage) .links a{background:transparent;color:#f8e7c9;border-color:#e6b66b}
-body:has(.festival-stage) footer{background:#190b0d;border-top:1px solid #e6b66b40}
-body:has(.festival-stage) footer:before{display:none}
-@media(max-width:760px){.festival-stage{grid-template-columns:3fr 2fr}.country-rail{padding:12px 4px}.country img{width:36px}.country-rail ul{gap:5px}}
+.country-rail{position:relative;isolation:isolate}
+.country-rail:before{content:"";position:absolute;inset:0;z-index:-1;background:url('assets/festival-1.webp') left center/auto 100% no-repeat;mask-image:linear-gradient(to left,#000,transparent)}
+.country-rail:last-child:before{background-position:right center;mask-image:linear-gradient(to right,#000,transparent)}
+.festival-stage .festival-banner{mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent);filter:none}
+.home-date{background:linear-gradient(180deg,#100604,transparent),#fbf4e8;color:#f8e7c9;padding-bottom:60px;text-shadow:0 1px 5px #100604}
+body:has(.festival-stage){background:#fbf4e8}
+body:has(.festival-stage) header{background:#100604}
+@media(max-width:760px){.festival-stage{grid-template-columns:3fr 2fr}.festival-stage .festival-banner{mask-image:none}}
