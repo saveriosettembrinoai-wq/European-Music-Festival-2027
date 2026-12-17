@@ -20,23 +20,3 @@ body:has(.festival-stage) .links a{border-radius:50px;border-color:#b78a50;backg
 @media(max-width:760px){.festival-stage{grid-template-columns:3fr 2fr}.festival-stage .festival-banner{mask-image:none}.country-rail{padding:14px 4px}.country-rail ul{gap:5px}.country{font-size:10px;letter-spacing:0}.country img{width:36px}.rail-label{display:none}}
 
 
-/* Sampled artwork edges, fading by opacity rather than changing hue */
-.festival-stage{background:#100604;grid-template-columns:minmax(105px,1fr) minmax(0,6fr) minmax(105px,1fr)}
-.festival-stage:before,.festival-stage:after{display:none}
-.country-rail{position:relative;isolation:isolate}
-.country-rail:before{content:"";position:absolute;inset:0;z-index:-1;background:url('assets/festival-1.webp') left center/auto 100% no-repeat;mask-image:linear-gradient(to left,#000,transparent)}
-.country-rail:last-child:before{background-position:right center;mask-image:linear-gradient(to right,#000,transparent)}
-.festival-stage .festival-banner{mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent);filter:none}
-.home-date{background:linear-gradient(180deg,#100604,transparent),#fbf4e8;color:#f8e7c9;padding-bottom:60px;text-shadow:0 1px 5px #100604}
-body:has(.festival-stage){background:#fbf4e8}
-body:has(.festival-stage) header{background:#100604}
-@media(max-width:760px){.festival-stage{grid-template-columns:3fr 2fr}.festival-stage .festival-banner{mask-image:none}}
-
-/* One artwork only: extend its actual edge colors, not a second copy. */
-.festival-stage{background:#170706;grid-template-columns:minmax(105px,1fr) minmax(0,6fr) minmax(105px,1fr)}
-.country-rail:before{display:none}
-.country-rail:first-child{background:linear-gradient(180deg,#290709,#120b07 50%,#080604)}
-.country-rail:last-child{background:linear-gradient(180deg,#21100a,#8b401d 42%,#500b0b 77%,#250708)}
-.festival-stage .festival-banner{mask-image:none;filter:none}
-.home-date{background:linear-gradient(180deg,#250708 0%,#25070800 100%),#fbf4e8}
-@media(max-width:760px){.festival-stage{grid-template-columns:3fr 2fr}.country-rail:first-child,.country-rail:last-child{background:none}}
